@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --poker-black: #121212;
+  --poker-dark: #1E1E1E;
+  --poker-red: #E31836;
+  --poker-gold: #D4AF37;
+  --poker-white: #F5F5F5;
+  --poker-gray: #333333;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--poker-black);
+  color: var(--poker-white);
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-poker-red text-white font-bold py-3 px-6 rounded-md hover:bg-red-700 transition-all duration-300 transform hover:scale-105 shadow-lg;
+  }
+  
+  .btn-secondary {
+    @apply bg-poker-dark text-white font-bold py-3 px-6 rounded-md border border-poker-red hover:bg-poker-red transition-all duration-300;
+  }
+  
+  .card {
+    @apply bg-poker-dark rounded-lg shadow-xl overflow-hidden border-t border-poker-red/20;
+  }
+  
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold mb-8 text-poker-white relative;
+  }
+  
+  .section-title::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-16 h-1 bg-poker-red mt-2;
+  }
+  
+  .nav-link {
+    @apply text-poker-white hover:text-poker-red transition-colors duration-300;
+  }
+  
+  .nav-link.active {
+    @apply text-poker-red font-semibold;
+  }
+}
+
+/* Custom animations */
+.hover-lift {
+  transition: transform 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+}
+
+/* Calendar customization */
+.react-calendar {
+  @apply bg-poker-dark border-none rounded-lg shadow-xl w-full max-w-md mx-auto;
+}
+
+.react-calendar__tile {
+  @apply text-poker-white hover:bg-poker-red/30 rounded-md;
+}
+
+.react-calendar__tile--active {
+  @apply bg-poker-red text-white;
+}
+
+.react-calendar__navigation button {
+  @apply text-poker-white hover:bg-poker-gray rounded-md;
+}
+
+.react-calendar__month-view__weekdays {
+  @apply text-gray-400 font-normal uppercase text-xs;
+}
+
+.react-calendar__month-view__weekdays__weekday {
+  @apply p-2;
+}
+
+.react-calendar__month-view__weekdays__weekday abbr {
+  @apply no-underline;
+}
+
+.react-calendar__month-view__days__day--weekend {
+  @apply text-poker-red/70;
+}
+
+.react-calendar__month-view__days__day--neighboringMonth {
+  @apply text-gray-600;
+}
+
+.react-calendar__navigation {
+  @apply mb-4;
+}
+
+.react-calendar__navigation button {
+  @apply text-xl font-bold;
+}
+
+.react-calendar__navigation button:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+.react-calendar__tile:disabled {
+  @apply cursor-not-allowed opacity-50;
+}
+
+/* Slick carousel customization */
+.slick-dots li button:before {
+  @apply text-poker-red;
+}
+
+.slick-prev:before, .slick-next:before {
+  @apply text-poker-red;
+}
